@@ -1,0 +1,19 @@
+Servidor rodando em http://localhost:3000
+Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials ada2fe7eead31-7d6e7fa0467sm29435452137.6 - gsmtp
+    at SMTPConnection._formatError (C:\Users\instrutor\Desktop\Alteração de horarios claude\node_modules\nodemailer\lib\smtp-connection\index.js:809:19)
+    at SMTPConnection._actionAUTHComplete (C:\Users\instrutor\Desktop\Alteração de horarios claude\node_modules\nodemailer\lib\smtp-connection\index.js:1588:34)
+    at SMTPConnection.<anonymous> (C:\Users\instrutor\Desktop\Alteração de horarios claude\node_modules\nodemailer\lib\smtp-connection\index.js:556:26)
+    at SMTPConnection._processResponse (C:\Users\instrutor\Desktop\Alteração de horarios claude\node_modules\nodemailer\lib\smtp-connection\index.js:993:20)
+    at SMTPConnection._onData (C:\Users\instrutor\Desktop\Alteração de horarios claude\node_modules\nodemailer\lib\smtp-connection\index.js:774:14)
+    at SMTPConnection._onSocketData (C:\Users\instrutor\Desktop\Alteração de horarios claude\node_modules\nodemailer\lib\smtp-connection\index.js:195:44)
+    at TLSSocket.emit (node:events:518:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5) {
+  code: 'EAUTH',
+  response: '535-5.7.8 Username and Password not accepted. For more information, go to\n' +
+    '535 5.7.8  https://support.google.com/mail/?p=BadCredentials ada2fe7eead31-7d6e7fa0467sm29435452137.6 - gsmtp',
+  responseCode: 535,
+  command: 'AUTH PLAIN'
+}

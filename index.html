@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Solicitação de Alteração de Horário - 2026</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    background: #d9d9d9;
+    font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+    color: #000;
+  }
+  .page {
+    position: relative;
+    width: 920px;
+    height: 1300px;
+    margin: 20px auto;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,.25);
+  }
+
+  /* ---------- Campos editáveis (base) ---------- */
+  input {
+    font-family: inherit;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    color: #ff0000;
+    font-weight: bold;
+    text-align: center;
+  }
+  input:focus { background: rgba(255, 230, 0, .30) !important; }
+  input[readonly] { cursor: default; }
+  input[readonly]:focus { background: transparent !important; }
+
+  /* ---------- Título ---------- */
+  .titulo {
+    position: absolute; top: 96px; left: 57px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .titulo .logo { height: 44px; display: block; }
+  .titulo h1 { margin: 0; font-size: 28px; font-weight: bold; }
+
+  /* ---------- Caixa principal ---------- */
+  .box {
+    position: absolute; top: 172px; left: 52px;
+    width: 813px;
+    border: 2px solid #000;
+  }
+  table { border-collapse: collapse; border-style: hidden; width: 100%; table-layout: fixed; }
+  td, th { border: 1px solid #000; padding: 0; }
+  td input { display: block; width: 100%; }
+
+  /* Funcionário */
+  .t-func th {
+    background: #ff0000; color: #fff; font-size: 12px; font-weight: bold;
+    height: 24px; text-align: center;
+  }
+  .t-func td { height: 24px; }
+  .t-func td input { height: 23px; font-size: 16px; }
+
+  /* Tipo de alteração */
+  .tipo {
+    position: relative; height: 107px;
+    border-top: 1px solid #000; border-bottom: 1px solid #000;
+  }
+  .chk {
+    position: absolute; left: 32px; width: 38px; height: 28px;
+    border: 2px solid #000; text-align: center;
+    font-size: 17px; font-weight: bold; line-height: 26px;
+    cursor: pointer; user-select: none;
+  }
+  .chk:hover { background: #f7f7f7; }
+  .tx { position: absolute; font-size: 14px; }
+  .f {
+    position: absolute; height: 28px;
+    background: #f2f2f2; border-bottom: 1px solid #000;
+    font-size: 16px; padding-top: 3px;
+  }
+  .sl { position: absolute; font-size: 19px; font-weight: bold; }
+
+  /* Horários */
+  .t-hor th { font-size: 13px; font-weight: normal; text-align: center; line-height: 1.15; }
+  .t-hor .r1 th { height: 56px; }
+  .t-hor .r2 th { height: 38px; }
+  .t-hor .bold { font-weight: bold; font-size: 14px; }
+  .h-dia  { background: #c6e0b4; font-weight: bold !important; font-size: 13px; padding-top: 18px !important; }
+  .h-vig  { background: #a9d08e; }
+  .h-sv   { background: #c6e0b4; }
+  .h-nov  { background: #ffd966; }
+  .h-sn   { background: #ffe699; }
+  .vert span {
+    display: inline-block;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: 11px; font-weight: bold; letter-spacing: .5px;
+  }
+  .t-hor td { height: 21px; }
+  .t-hor td input { height: 20px; font-size: 13px; }
+  .t-hor td input.horas { font-size: 12px; }
+  .t-hor td.dia { font-size: 13px; padding-left: 4px; }
+  .t-hor td.g { background: #ededed; }
+  .t-hor .gap {
+    border-top: none; border-bottom: none;
+    border-left: 2px solid #000; border-right: 2px solid #000;
+    background: #fff;
+  }
+  .t-hor tr.carga td { border: none; height: 20px; }
+  .t-hor tr.carga td.lab { text-align: right; font-size: 12px; padding-right: 8px; }
+  .t-hor tr.carga td.tot { border: 2px solid #000; }
+  .t-hor tr.carga td.tot input { height: 17px; font-size: 12px; }
+  .espaco { height: 17px; }
+
+  /* Faixa vermelha */
+  .aviso {
+    background: #ff0000; color: #fff;
+    font-size: 12.5px; font-weight: bold; text-align: center;
+    line-height: 16px; height: 37px; padding-top: 3px;
+    border-top: 1px solid #000; border-bottom: 1px solid #000;
+  }
+
+  /* Motivos */
+  .t-mot td { height: 17.5px; }
+  .t-mot td.dia { font-size: 13px; padding-left: 14px; }
+  .t-mot td.meio input { height: 34px; font-size: 13px; }
+  .t-mot td.ln input {
+    height: 17px; font-size: 13px; text-align: left;
+    padding-left: 2px; color: #000; font-weight: normal;
+  }
+
+  /* ---------- Local e data ---------- */
+  .lf {
+    position: absolute; top: 868px; height: 24px;
+    background: #ededed; font-size: 16px;
+  }
+  .de { position: absolute; top: 872px; font-size: 13px; }
+
+  /* ---------- Assinaturas ---------- */
+  .assin { position: absolute; top: 941px; border-top: 2px solid #000; }
+  .assin span {
+    position: absolute; top: 2px; left: 0; right: 0;
+    text-align: center; font-size: 13px;
+  }
+
+  /* ---------- Notas ---------- */
+  .notas {
+    position: absolute; top: 992px; left: 52px; width: 813px;
+    text-align: center; font-size: 11.5px; line-height: 17px;
+  }
+
+  /* ---------- Jornada ---------- */
+  .jornada {
+    position: absolute; top: 1060px; left: 52px; width: 555px;
+    border-collapse: collapse; border: 2px solid #000; border-style: solid;
+    table-layout: fixed; font-size: 12.5px;
+  }
+  .jornada th, .jornada td { border: none; height: 17px; text-align: left; padding-left: 32px; }
+  .jornada th { font-weight: bold; border-bottom: 1px solid #000; }
+  .jornada .c { text-align: center; padding-left: 0; border-right: 2px solid #000; }
+
+  .codigo {
+    position: absolute; top: 1116px; left: 738px;
+    font-size: 11.5px; font-weight: bold;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; zoom: .86; }
+    input:focus { background: transparent !important; }
+    .chk:hover { background: transparent; }
+    .no-print { display: none !important; }
+  }
+
+  /* ---------- Barra de ações (Gerar PDF / Enviar e-mail) ---------- */
+  .toolbar {
+    max-width: 920px;
+    margin: 20px auto 0;
+    padding: 12px 16px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(0,0,0,.25);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .toolbar button {
+    cursor: pointer;
+    border: none;
+    background: #c00000;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .toolbar button:hover { background: #960000; }
+  .toolbar button:disabled { background: #999; cursor: default; }
+  .toolbar input[type="email"] {
+    flex: 1;
+    min-width: 220px;
+    border: 1px solid #ccc !important;
+    border-radius: 4px;
+    padding: 8px 10px;
+    color: #000 !important;
+    font-weight: normal !important;
+    text-align: left !important;
+  }
+  #status { font-size: 12.5px; flex-basis: 100%; }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <button id="btnPdf" onclick="baixarPDF()">📄 Gerar PDF</button>
+  <input id="destinatario" type="email" placeholder="E-mail do destinatário">
+  <button id="btnEmail" onclick="enviarEmail()">✉️ Enviar por E-mail</button>
+  <span id="status"></span>
+</div>
+<div class="page">
+
+  <!-- Título -->
+  <div class="titulo">
+    <img class="logo" src="logo-senai.png" alt="SENAI">
+    <h1>Solicitação de Alteração de Horário - 2026</h1>
+  </div>
+
+  <div class="box">
+
+    <!-- Funcionário -->
+    <table class="t-func">
+      <colgroup><col style="width:144px"><col style="width:442px"><col style="width:227px"></colgroup>
+      <tr><th>NIF</th><th>FUNCIONÁRIO</th><th>CARGA HORÁRIA / AULA SEMANAL</th></tr>
+      <tr>
+        <td><input value="1023331"></td>
+        <td><input value="LUCIANO PERSEGUINI TRAMBAIOLLI"></td>
+        <td><input value="40 HORAS"></td>
+      </tr>
+    </table>
+
+    <!-- Tipo de alteração -->
+    <div class="tipo">
+      <span class="chk" style="top:22px" title="Clique para marcar"></span>
+      <span class="tx" style="left:72px; top:27px">Alteração por Prazo Indeterminado*</span>
+      <span class="tx" style="left:372px; top:32px">A partir de:</span>
+      <input class="f"  style="left:446px; top:22px; width:46px" maxlength="2">
+      <span  class="sl" style="left:498px; top:24px">/</span>
+      <input class="f"  style="left:516px; top:22px; width:48px" maxlength="2">
+      <span  class="sl" style="left:569px; top:24px">/</span>
+      <input class="f"  style="left:586px; top:22px; width:65px" maxlength="4" value="2026">
+
+      <span class="chk" style="top:58px" title="Clique para marcar">x</span>
+      <span class="tx" style="left:72px; top:62px">Alteração Eventual **</span>
+      <span class="tx" style="left:338px; top:66px">De:</span>
+      <input class="f"  style="left:366px; top:58px; width:64px" maxlength="2" value="24">
+      <span  class="sl" style="left:437px; top:60px">/</span>
+      <input class="f"  style="left:448px; top:58px; width:42px" maxlength="2" value="10">
+      <span  class="sl" style="left:499px; top:60px">/</span>
+      <input class="f"  style="left:516px; top:58px; width:64px" maxlength="4" value="2026">
+      <span class="tx" style="left:588px; top:66px">Até:</span>
+      <input class="f"  style="left:616px; top:58px; width:44px" maxlength="2" value="24">
+      <span  class="sl" style="left:666px; top:60px">/</span>
+      <input class="f"  style="left:678px; top:58px; width:42px" maxlength="2" value="10">
+      <span  class="sl" style="left:730px; top:60px">/</span>
+      <input class="f"  style="left:746px; top:58px; width:60px" maxlength="4" value="2026">
+    </div>
+
+    <!-- Quadro de horários -->
+    <table class="t-hor">
+      <colgroup>
+        <col style="width:71px">
+        <col style="width:72px"><col style="width:65px"><col style="width:64px"><col style="width:65px"><col style="width:65px">
+        <col style="width:31px">
+        <col style="width:14px">
+        <col style="width:75px"><col style="width:64px"><col style="width:65px"><col style="width:64px"><col style="width:65px">
+        <col style="width:33px">
+      </colgroup>
+      <thead>
+        <tr class="r1">
+          <th class="h-dia" rowspan="2">Dia da<br>Semana</th>
+          <th class="h-vig bold" colspan="5">CADASTRO DO HORÁRIO VIGENTE</th>
+          <th class="h-sv vert" rowspan="2"><span>HORAS</span></th>
+          <th class="gap" rowspan="2"></th>
+          <th class="h-nov bold" colspan="5">CADASTRO DO NOVO HORÁRIO</th>
+          <th class="h-sn vert" rowspan="2"><span>HORAS</span></th>
+        </tr>
+        <tr class="r2">
+          <th class="h-sv">Data</th><th class="h-sv">Entrada</th><th class="h-sv">Saída<br>Intervalo</th><th class="h-sv">Retorno<br>Intervalo</th><th class="h-sv">Saída</th>
+          <th class="h-sn">Data</th><th class="h-sn">Entrada</th><th class="h-sn">Saída<br>Intervalo</th><th class="h-sn">Retorno<br>Intervalo</th><th class="h-sn">Saída</th>
+        </tr>
+      </thead>
+      <tbody id="linhas"></tbody>
+      <tbody>
+        <tr class="carga">
+          <td class="lab" colspan="6">Carga horária →</td>
+          <td class="tot"><input id="tv" value="0,0" readonly tabindex="-1"></td>
+          <td></td>
+          <td class="lab" colspan="5">Carga horária →</td>
+          <td class="tot"><input id="tn" value="0,0" readonly tabindex="-1"></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="espaco"></div>
+
+    <!-- Faixa vermelha -->
+    <div class="aviso">
+      NO CAMPO ABAIXO, ESPECIFIQUE O MOTIVO DAS ALTERAÇÕES E EXPLIQUE-AS DE FORMA CLARA E OBJETIVA.<br>
+      DÚVIDAS, PROCURE SEU GESTOR OU A SECRETARIA.
+    </div>
+
+    <!-- Motivos -->
+    <table class="t-mot">
+      <colgroup><col style="width:71px"><col style="width:73px"><col style="width:669px"></colgroup>
+      <tbody id="motivos"></tbody>
+    </table>
+  </div>
+
+  <!-- Local e data -->
+  <input class="lf" style="left:291px; width:124px" value="POMPEIA">
+  <input class="lf" style="left:421px; width:66px" maxlength="2" value="21">
+  <span  class="de" style="left:510px">de</span>
+  <input class="lf" style="left:535px; width:133px" value="OUTUBRO">
+  <span  class="de" style="left:680px">de</span>
+  <input class="lf" style="left:702px; width:130px" maxlength="4" value="2026">
+
+  <!-- Assinaturas -->
+  <div class="assin" style="left:83px; width:177px"><span>Funcionário</span></div>
+  <div class="assin" style="left:670px; width:162px"><span>Chefia Imediata</span></div>
+
+  <!-- Notas -->
+  <div class="notas">
+    * Alteração Prazo Indeterminado - É usada somente para alteração de horário permanente, por longo período de tempo.<br>
+    ** Alteração Eventual - É usada para alterações esporádicas, por curto período de tempo.
+  </div>
+
+  <!-- Jornada -->
+  <table class="jornada">
+    <colgroup><col style="width:176px"><col style="width:379px"></colgroup>
+    <tr><th class="c">JORNADA</th><th>INTERVALO</th></tr>
+    <tr><td class="c">* Até 4 horas</td><td>Não há intervalo</td></tr>
+    <tr><td class="c">** De 4:01 à 6:00 horas</td><td>15 minutos, obrigatoriamente</td></tr>
+    <tr><td class="c">*** Superior à 6 horas</td><td>Mínimo de 1 hora e máximo de 2 horas</td></tr>
+  </table>
+
+  <div class="codigo">FR-9.28 38 V.7</div>
+</div>
+
+<script>
+  const dias = ['2ª Feira', '3ª Feira', '4ª Feira', '5ª Feira', '6ª Feira', 'Sábado'];
+
+  /* ---------- Monta as linhas do quadro de horários ---------- */
+  function bloco(p, i) {
+    const h = k => `<input class="hora" data-g="${p}${i}" data-k="${k}" inputmode="numeric" maxlength="5">`;
+    return `
+      <td><input class="data" maxlength="10"></td>
+      <td>${h(0)}</td>
+      <td class="g">${h(1)}</td>
+      <td class="g">${h(2)}</td>
+      <td>${h(3)}</td>
+      <td><input class="horas" id="h${p}${i}" readonly tabindex="-1"></td>`;
+  }
+  const linhas = document.getElementById('linhas');
+  dias.forEach((d, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="dia">${d}</td>${bloco('v', i)}<td class="gap"></td>${bloco('n', i)}`;
+    linhas.appendChild(tr);
+  });
+
+  /* ---------- Monta as linhas de motivos ---------- */
+  const motivos = document.getElementById('motivos');
+  dias.forEach(d => {
+    const padrao = d === 'Sábado' ? 'Compensação' : '';
+    motivos.insertAdjacentHTML('beforeend', `
+      <tr>
+        <td class="dia" rowspan="2">${d}</td>
+        <td class="meio" rowspan="2"><input></td>
+        <td class="ln"><input value="${padrao}"></td>
+      </tr>
+      <tr><td class="ln"><input></td></tr>`);
+  });
+
+  /* ---------- Caixas de seleção (apenas uma marcada) ---------- */
+  document.querySelectorAll('.chk').forEach(c => {
+    c.addEventListener('click', () => {
+      const marcado = c.textContent.trim() === 'x';
+      document.querySelectorAll('.chk').forEach(o => o.textContent = '');
+      if (!marcado) c.textContent = 'x';
+    });
+  });
+
+  /* ---------- Cálculo de horas ---------- */
+  function minutos(v) {
+    v = v.trim();
+    if (!v) return null;
+    const m = v.match(/^(\d{1,2}):?(\d{2})$/);
+    if (!m) return NaN;
+    const h = +m[1], mi = +m[2];
+    if (h > 23 || mi > 59) return NaN;
+    return h * 60 + mi;
+  }
+  function formatar(v) {
+    const n = minutos(v);
+    if (n === null || isNaN(n)) return v;
+    return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+  }
+  const dec = n => n.toFixed(1).replace('.', ',');
+  const ok = n => n !== null && !isNaN(n);
+
+  function calcular(p, i) {
+    const [e, si, ri, s] = [0, 1, 2, 3].map(k =>
+      minutos(document.querySelector(`[data-g="${p}${i}"][data-k="${k}"]`).value));
+    let total = null;
+    if (ok(e) && ok(s)) {
+      total = (ok(si) && ok(ri)) ? (si - e) + (s - ri) : (s - e);
+      if (total < 0) total = null;
+    }
+    document.getElementById(`h${p}${i}`).value = total === null ? '' : dec(total / 60);
+    totalizar(p);
+  }
+  function totalizar(p) {
+    let soma = 0;
+    dias.forEach((_, i) => {
+      const v = document.getElementById(`h${p}${i}`).value;
+      if (v) soma += parseFloat(v.replace(',', '.'));
+    });
+    document.getElementById(p === 'v' ? 'tv' : 'tn').value = dec(soma);
+  }
+
+  document.addEventListener('input', ev => {
+    const t = ev.target;
+    if (t.classList.contains('hora')) {
+      const g = t.dataset.g;
+      calcular(g[0], +g.slice(1));
+    }
+  });
+  document.addEventListener('change', ev => {
+    const t = ev.target;
+    if (t.classList.contains('hora')) {
+      t.value = formatar(t.value);
+      const g = t.dataset.g;
+      calcular(g[0], +g.slice(1));
+    }
+  });
+
+  /* ---------- Coleta / aplicação de dados (usado pelo servidor para gerar PDF/e-mail) ---------- */
+  window.recalcAll = function () {
+    dias.forEach((_, i) => { calcular('v', i); calcular('n', i); });
+  };
+
+  window.coletarDados = function () {
+    return {
+      inputs: Array.from(document.querySelectorAll('input')).map(i => i.value),
+      chk: Array.from(document.querySelectorAll('.chk')).map(c => c.textContent)
+    };
+  };
+
+  window.aplicarDados = function (payload) {
+    const inputs = document.querySelectorAll('input');
+    (payload.inputs || []).forEach((v, i) => { if (inputs[i]) inputs[i].value = v; });
+    const chks = document.querySelectorAll('.chk');
+    (payload.chk || []).forEach((v, i) => { if (chks[i]) chks[i].textContent = v; });
+    window.recalcAll();
+  };
+
+  /* ---------- Botões: Gerar PDF / Enviar por e-mail ---------- */
+  function setStatus(msg, isError) {
+    const el = document.getElementById('status');
+    el.textContent = msg;
+    el.style.color = isError ? '#c00000' : '#2e7d32';
+  }
+
+  async function baixarPDF() {
+    const btn = document.getElementById('btnPdf');
+    btn.disabled = true;
+    setStatus('Gerando PDF...');
+    try {
+      const res = await fetch('/gerar-pdf', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(window.coletarDados())
+      });
+      if (!res.ok) throw new Error(await res.text());
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Alteracao-de-Horario.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setStatus('PDF gerado e baixado com sucesso.');
+    } catch (e) {
+      setStatus('Erro ao gerar PDF: ' + e.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function enviarEmail() {
+    const destinatario = document.getElementById('destinatario').value.trim();
+    if (!destinatario) { setStatus('Informe o e-mail do destinatário.', true); return; }
+    const btn = document.getElementById('btnEmail');
+    btn.disabled = true;
+    setStatus('Enviando e-mail...');
+    try {
+      const res = await fetch('/enviar-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...window.coletarDados(), destinatario })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.erro || 'Falha ao enviar e-mail.');
+      setStatus('E-mail enviado para ' + destinatario + ' com sucesso.');
+    } catch (e) {
+      setStatus('Erro ao enviar e-mail: ' + e.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
